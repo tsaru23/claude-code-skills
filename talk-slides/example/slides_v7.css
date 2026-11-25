@@ -1,0 +1,114 @@
+/* ===== v7：本文・補足を28px以上に（ページ番号・目次バー・出典は除く）+ S10習熟度 + S13まとめ ===== */
+.tag{font-size:28px}
+.pk{font-size:28px;padding:0 14px}
+.mli small{font-size:28px}
+.iv2 small{font-size:28px}
+.lchip{font-size:28px}
+.dtag{font-size:28px;width:140px}
+.ti small{font-size:28px}
+.bv small{font-size:28px}
+.pcap{font-size:28px}
+.note{font-size:28px}
+.tx small{font-size:28px}
+/* S10 */
+.s10w{display:flex;flex-direction:column;gap:20px}
+.s10w .cols4{margin-top:0;gap:14px}
+.s10w .tcol{padding:12px 10px}
+.s10w .tr{gap:12px;padding:0 12px;max-height:none;min-height:118px}
+.s10w .tx b{font-size:30px}
+.s10w .tx small{margin-top:0}
+.lv{display:inline-flex;gap:6px;margin-left:auto;flex:none}
+.lv i{display:block;width:22px;height:22px;border-radius:50%;border:3px solid var(--b);background:#fff}
+.lv i.on{background:var(--b)}
+.lvlegend{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;color:var(--tx);justify-content:flex-end}
+.lvlegend .lvk{color:var(--mu);font-weight:700;margin-right:6px}
+.lvlegend .lv{margin-left:0}
+.lvgap{width:36px}
+/* S13 */
+.end .sum{font-size:50px;font-weight:700;line-height:1.5;margin-top:36px;color:var(--tx)}
+.end .sum em{font-weight:800}
+.end .qrs{margin-top:44px}
+.end .qc img{width:300px;height:300px}
+.s10w .cols4{flex:none!important}
+.s10w .tr{flex:none;min-height:126px;padding-top:8px;padding-bottom:8px}
+.s10w .tcol{gap:10px}
+/* ===== v8 ===== */
+/* S4 年表：箇条書き */
+.tlwrap{gap:56px}
+.tlcol{gap:12px;padding-left:44px}
+.tp{font-size:32px;margin-bottom:2px}
+.ti{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;font-size:28px;font-weight:700;line-height:1.32;padding-left:30px;position:relative}
+.ti .bd{position:absolute;left:6px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--b)}
+.ti span{display:inline}
+.ti small{display:inline;font-size:24px;font-weight:400;color:var(--mu)}
+/* S5 */
+.mli.pick{background:var(--b);color:#fff;border:none;border-radius:20px;padding:8px 20px;margin:4px 0}
+.mli.pick b{color:#fff}
+.mli.pick small{color:rgba(255,255,255,.88)}
+.mli.pick .pk{background:#fff;color:var(--b);border-color:#fff}
+.pk.big{background:#fff;color:var(--b);border:2px solid var(--b)}
+/* S8 */
+.postercol,.poster{width:640px}
+.info8{gap:10px}
+.info8 .ir2{padding:10px 24px;min-height:0}
+.info8 .iv2{font-size:30px}
+/* S10：3列 */
+.cols3 .tcol{flex:1}
+/* S11 */
+.s11w{gap:34px}
+.goal3{height:auto;padding:26px 48px}
+.g-note{font-size:32px;font-weight:700;color:var(--tx);padding:0 6px;line-height:1.5}
+/* v8 fixes */
+.ti small{white-space:nowrap;margin-left:14px;display:inline-block}
+.fltx{font-size:33px}
+.mtile{padding:18px 22px 22px}
+.mli,.mli b{font-size:28px}
+.mtile.m1{flex:1.3}.mtile.m2{flex:1.2}.mtile.m3{flex:1.3}
+.mli.pick{padding:8px 16px}
+.bn{width:200px!important}
+
+/* round8: 統一チップ・S6ゴースト */
+.pk,.pk.big,.mli.pick .pk,.mchip.pick .pk{background:var(--b);color:#fff;font-weight:800;border:3px solid #fff;border-radius:999px}
+.pk.big{margin:0 18px 0 0}
+.dtag.ghost{visibility:hidden}
+
+/* 11/6 S5: 項目内の「このあと紹介」は白地・えんじ文字。凡例の行は、えんじ地・白文字のチップにする */
+.pk,.mli.pick .pk,.mchip.pick .pk{background:#fff;color:var(--b);border:none}
+.mlegend{display:inline-flex;width:fit-content;align-self:flex-start;align-items:center;background:var(--b);color:#fff;font-weight:700;border-radius:999px;padding:8px 28px 8px 10px}
+.mlegend .pk.big{background:#fff;color:var(--b);border:none;margin:0 16px 0 0}
+
+/* 11/6 S4: 開発・ITの項目は⭐。凡例は左列の下 */
+.ti .st{position:absolute;left:-2px;top:.08em;font-style:normal;font-size:24px;line-height:1}
+.tlleg{margin-top:auto;align-self:flex-start;font-size:28px;font-weight:700;color:var(--mu);background:var(--bg2,#f6eaea);border-radius:999px;padding:6px 22px 6px 16px;display:flex;align-items:center;gap:8px}
+.tlleg .st{font-style:normal;font-size:24px}
+.ti .st{left:-1px;top:.16em;font-size:20px}
+
+/* 11/6 注釈は右下（S10の凡例にそろえる） */
+.tlleg{margin:10px 0 0 auto;align-self:flex-end;background:none;padding:0;font-size:30px;font-weight:700;color:var(--tx);display:flex;justify-content:flex-end;align-items:center;gap:10px;width:fit-content}
+.tlleg .st{font-size:28px}
+.mlegend{margin-left:auto;align-self:flex-end}
+.s12w .chcard.hl{flex:1}
+
+/* 11/6 S12: 3枚とも同じ大きさ・同じデザイン。S7: 引用は1行目を左、2行目を右に寄せる */
+.s12w .chcard.hl{flex:1;background:var(--tint);border:2px solid var(--bd)}
+.quote{display:inline-block;text-align:left}
+.quote .q1,.quote .q2{display:block}
+.quote .q2{text-align:right}
+
+/* S7: 1行目は枠の左端、2行目は枠の右端へ */
+.pc-p:has(.quote){width:100%;align-self:stretch}
+.quote{display:block;width:100%;padding:0 10px;box-sizing:border-box}
+.quote .q1{text-align:left}
+.quote .q2{text-align:right}
+
+.chcard .cht-s{display:block;font-size:30px;font-weight:700;color:var(--mu);margin-bottom:10px}
+
+/* 11/7 マーカー：PDFで transparent が黒っぽくにじむため、同じ黄色の透明で指定する */
+.mk{background:linear-gradient(rgba(255,227,90,0) 58%,#FFE35A 58%,#FFE35A 92%,rgba(255,227,90,0) 92%)}
+/* グラデーションはPDFで縁が黒くなるので、塗りつぶしの影で描く */
+.mk{background:none!important;box-shadow:inset 0 -0.42em 0 #FFE35A;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* S3 空想の雲の吹き出し */
+.dream{position:absolute;right:70px;top:46px;transform:scale(.9);transform-origin:top right;width:640px;height:520px;z-index:3;pointer-events:none}
+.dream-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dream-cap{position:absolute;right:0;top:560px;width:520px;text-align:right;font-size:22px;color:var(--mu);font-weight:500}

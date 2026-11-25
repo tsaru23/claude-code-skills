@@ -1,6 +1,6 @@
 # claude-code-skills
 
-Claude Code で使っているスキルのうち、自分で作った7つをまとめたリポジトリです。スキルは、`SKILL.md` に「どんな依頼で動くか」と「どう進めるか」を書いたフォルダのことで、依頼の内容が `description` の条件に合うと、Claude Code がその手順を読み込んで動きます（Agent Skills）。導入の手順と、動かないときの確認点は末尾にまとめています。
+Claude Code で使っているスキルのうち、自分で作った9つをまとめたリポジトリです。スキルは、`SKILL.md` に「どんな依頼で動くか」と「どう進めるか」を書いたフォルダのことで、依頼の内容が `description` の条件に合うと、Claude Code がその手順を読み込んで動きます（Agent Skills）。導入の手順と、動かないときの確認点は末尾にまとめています。
 
 | スキル | 何をするか | 追加で必要なもの |
 |---|---|---|
@@ -11,6 +11,8 @@ Claude Code で使っているスキルのうち、自分で作った7つをま�
 | [webapp-blueprint](#webapp-blueprint) | Webアプリを0から作るときの設計書を、対話で決めながら書き出す | コンポーネントの取得に shadcn CLI（`npx shadcn`） |
 | [x-bookmark-dev-source](#x-bookmark-dev-source) | Xのブックマークを公式APIで取り込み、開発ネタの情報源として使う | X Developer アカウントと API クレジット、Python 3.10+、Claude Code CLI、GitHub CLI（任意） |
 | [pdf-to-markdown](#pdf-to-markdown) | PDFをLLMに読ませる前にローカルでMarkdownへ変換し、以後は.mdだけを参照してトークンを節約する | Python 3.10+、`pymupdf4llm` |
+| [talk-slides](#talk-slides) | 発表の原稿を先に書き、図とアイコン中心のスライドを HTML で組んで PNG・PDF・pptx に書き出す | Python 3.10+、Playwright と Chrome、Pillow、python-pptx |
+| [interview-slides](#interview-slides) | 企業から渡された Google スライドのテンプレートに記入して、面接用のスライドを仕上げる | Google Drive の連携、python-pptx、ブラウザ操作（Claude in Chrome など） |
 
 ## model-orchestrator
 
@@ -60,6 +62,22 @@ X API とリプライ検索は従量課金です。目安や設定手順は `ref
 
 変換後は `.md` だけを `Grep` で絞って読むので、レポートや要約を書くときのトークン消費が減ります。ページごとに `<!-- page N -->` を入れるので、出典のページ番号も遡れます。
 
+## talk-slides
+
+人前で話す発表のスライドを、原稿を先に書いてから作ります。まず材料（既存の骨子、リポジトリ、過去の原稿）を集めて事実を確かめ、スライドごとの見出しと秒数を付けた原稿を書きます。持ち時間の8割に収まるよう、話す速さはふつうの速さ（1秒あたり約5字）で見積もります。原稿の末尾に「スライドの中身」の表を作り、ユーザーに直してもらってからスライドに進みます。
+
+スライドは 1920×1080 の HTML で組みます。左端の章バー、小見出しと2行の大見出し、淡い地色のカード、下端の「学び」帯といった型があり、アイコンは Lucide（ISC）と Simple Icons（CC0）の SVG を使います。`example/` に架空の作業記録アプリの5分発表（6枚）が入っていて、`python example/render_slides.py` で PNG・PDF・pptx と一覧画像を書き出せます。書き出すときに、スライドの下端や右端にはみ出した要素を一覧で出すので、0件になるまで直します。
+
+pptx はスライド画像を1枚ずつ貼ったものなので、直すときは HTML を直して書き出し直します。ハッカソンの最終発表、選考での自己紹介、登壇などの依頼で動きます。
+
+## interview-slides
+
+企業から渡された Google スライドのテンプレート（決意表明、理想の社会人像、やりたいことなど）に記入して、面接用のスライドを仕上げます。テンプレートを読んで内容を確認し、調査と批判的なレビューを経て骨子を決め、原稿とデザイン案、pptx の生成、Google スライドでの実描画チェック、原本への取り込みまでを順に進めます。書く前に内容を確認してほしいと言われたら、骨子の段階で止めて報告します。
+
+デザインの指定（色、フォント、サイズ、カードの段をそろえる決まり）と、pptx の生成スクリプトに入れる assert（下端の余白、行高の推定係数）も手順に含めています。Google スライドは推定より縦に大きく描画するので、python-pptx の推定だけで完成扱いにせず、実際に開いて見ます。
+
+古いスライドの削除のように先方のファイルへの不可逆に近い操作は、位置と枚数を表で示して、OK をもらってから行います。
+
 ## 導入方法
 
 使いたいスキルのフォルダを、そのまま `~/.claude/skills/` の下にコピーします。
@@ -71,6 +89,9 @@ X API とリプライ検索は従量課金です。目安や設定手順は `ref
 ~/.claude/skills/session-title-refresh/
 ~/.claude/skills/webapp-blueprint/
 ~/.claude/skills/x-bookmark-dev-source/
+~/.claude/skills/pdf-to-markdown/
+~/.claude/skills/talk-slides/
+~/.claude/skills/interview-slides/
 ```
 
 コピーのあとに設定を足す必要はありません。依頼の内容が各スキルの `description` に合えば、自動で読み込まれます。
@@ -82,6 +103,8 @@ X API とリプライ検索は従量課金です。目安や設定手順は `ref
 - **session-title-refresh**: セッションの一覧取得と名前の変更ができるツール（Claude のデスクトップアプリなどが提供するもの）が要ります。Claude Code だけの環境では動かないことがあります
 - **webapp-blueprint**: 最後の工程でコンポーネントを取り込むところだけ shadcn CLI を使います。CLI を使わない場合は、ファイルを直接コピーする手順が blueprint-components 側の README にあります
 - **x-bookmark-dev-source**: `scripts/` 内の `xbm.py` は skills フォルダの中では実行できません（`data/` を git リポジトリとして持たせる必要があるため）。任意の作業フォルダにコピーしてから使ってください。詳しい手順は `references/setup.md` を参照してください
+- **talk-slides**: `example/render_slides.py` は Playwright と Chrome（`playwright` と Pillow、python-pptx を pip で入れ、Chrome を入れておく）が要ります。Chrome が無い環境では、スクリプト内の `channel="chrome"` を外して `playwright install chromium` で代用してください
+- **interview-slides**: Drive 連携のツールでは、既存の Google スライドの中身を編集できません（作成とメタデータの変更のみ）。原本への取り込みは、ブラウザ操作（Claude in Chrome など）で「Google スライドとして保存」→「スライドをインポート」の手順になります。ブラウザ操作の拡張が使えない環境では、その段階は手作業になります
 
 うまく動かないときや改善の提案は、Issues に書いてください。
 
