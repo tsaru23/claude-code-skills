@@ -11,7 +11,7 @@ Claude Code で使っているスキルのうち、自分で作った9つをま�
 | [webapp-blueprint](#webapp-blueprint) | Webアプリを0から作るときの設計書を、対話で決めながら書き出す | コンポーネントの取得に shadcn CLI（`npx shadcn`） |
 | [x-bookmark-dev-source](#x-bookmark-dev-source) | Xのブックマークを公式APIで取り込み、開発ネタの情報源として使う | X Developer アカウントと API クレジット、Python 3.10+、Claude Code CLI、GitHub CLI（任意） |
 | [pdf-to-markdown](#pdf-to-markdown) | PDFをLLMに読ませる前にローカルでMarkdownへ変換し、以後は.mdだけを参照してトークンを節約する | Python 3.10+、`pymupdf4llm` |
-| [talk-slides](#talk-slides) | 発表の原稿を先に書き、図とアイコン中心のスライドを HTML で組んで PNG・PDF・pptx に書き出す | Python 3.10+、Playwright と Chrome、Pillow、python-pptx |
+| [talk-slides](#talk-slides) | 発表や提案の原稿を先に書き、図とアイコン中心のスライドを組んで、編集できる pptx（または HTML から PNG・PDF）に書き出す | 編集できる pptx は Node.js と pptxgenjs・sharp、HTML 版は Python 3.10+ と Playwright・Chrome・Pillow・python-pptx |
 | [interview-slides](#interview-slides) | 企業から渡された Google スライドのテンプレートに記入して、面接用のスライドを仕上げる | Google Drive の連携、python-pptx、ブラウザ操作（Claude in Chrome など） |
 
 ## model-orchestrator
@@ -64,11 +64,18 @@ X API とリプライ検索は従量課金です。目安や設定手順は `ref
 
 ## talk-slides
 
-人前で話す発表のスライドを、原稿を先に書いてから作ります。まず材料（既存の骨子、リポジトリ、過去の原稿）を集めて事実を確かめ、スライドごとの見出しと秒数を付けた原稿を書きます。持ち時間の8割に収まるよう、話す速さはふつうの速さ（1秒あたり約5字）で見積もります。原稿の末尾に「スライドの中身」の表を作り、ユーザーに直してもらってからスライドに進みます。
+人前で話す発表や、取引先に渡す提案書のスライドを、原稿を先に書いてから作ります。まず材料（既存の骨子、リポジトリ、過去の原稿）を集めて事実を確かめ、スライドごとの見出しと秒数を付けた原稿を書きます。持ち時間の8割に収まるよう、話す速さはふつうの速さ（1秒あたり約5字）で見積もります。原稿の末尾に「スライドの中身」の表を作り、ユーザーに直してもらってからスライドに進みます。
 
-スライドは 1920×1080 の HTML で組みます。左端の章バー、小見出しと2行の大見出し、淡い地色のカード、下端の「学び」帯といった型があり、アイコンは Lucide（ISC）と Simple Icons（CC0）の SVG を使います。`example/` に架空の作業記録アプリの5分発表（6枚）が入っていて、`python example/render_slides.py` で PNG・PDF・pptx と一覧画像を書き出せます。書き出すときに、スライドの下端や右端にはみ出した要素を一覧で出すので、0件になるまで直します。
+デザインには型があります。左端の章バー、小見出しと2行の大見出し（体言止めで、2行目の要点だけを基準色に）、淡い地色のカード、下端の帯と黄色のマーカー、比較表と料金表です。アイコンは Lucide（ISC）と Simple Icons（CC0）の SVG を使います。
 
-pptx はスライド画像を1枚ずつ貼ったものなので、直すときは HTML を直して書き出し直します。ハッカソンの最終発表、選考での自己紹介、登壇などの依頼で動きます。
+提案書・営業資料のときは、お金の話を2枚目に出す、効果の数字を約束しない、比較表に「向かないこと」も載せる、といった決まりが加わります。
+
+見本は2つあります。
+
+- `example-pptx/`: 架空の開発室の提案（8枚、原稿つき）。`npm install` → `node build.js` で、**編集できる pptx** ができます。発表者ノートには `発表原稿.md` の原稿が入ります。相手に渡す資料や、あとで直す資料はこちらを使います
+- `example/`: 架空の作業記録アプリの5分発表（6枚）。`python example/render_slides.py` で HTML から PNG・PDF・pptx（画像を貼ったもの）と一覧画像を書き出し、はみ出した要素を一覧で出します
+
+ハッカソンの最終発表、選考での自己紹介、登壇、提案書などの依頼で動きます。
 
 ## interview-slides
 
@@ -96,6 +103,16 @@ pptx はスライド画像を1枚ずつ貼ったものなので、直すとき�
 
 コピーのあとに設定を足す必要はありません。依頼の内容が各スキルの `description` に合えば、自動で読み込まれます。
 
+## Claude（claude.ai）で使う
+
+Claude Code だけでなく、claude.ai のチャットやデスクトップアプリでも同じスキルを使えます。
+
+1. このリポジトリで `bash scripts/package-skills.sh` を実行すると、`dist/` にスキルごとの zip ができます（`talk-slides interview-slides` のように名前を渡すと、そのスキルだけ作ります）
+2. claude.ai の「設定」→「機能」でコード実行を有効にし、「スキル」から zip をアップロードします
+3. あとはチャットで「発表資料を作って」「提案書を作って」のように頼むと、`description` に合ったスキルが読み込まれます
+
+チャットの環境では、パソコンのブラウザやローカルのファイルを使う手順（interview-slides の Google スライドへの取り込みなど）は動きません。その段階はユーザーが手で行うか、Claude Code で行ってください。
+
 ## 動かないときに確認すること
 
 - **indie-marketing**: 投稿文を作る段階で、このリポジトリに入っていない `sns-post-writer` を呼びます。その段階だけは、別の方法で投稿文を用意してください
@@ -103,7 +120,7 @@ pptx はスライド画像を1枚ずつ貼ったものなので、直すとき�
 - **session-title-refresh**: セッションの一覧取得と名前の変更ができるツール（Claude のデスクトップアプリなどが提供するもの）が要ります。Claude Code だけの環境では動かないことがあります
 - **webapp-blueprint**: 最後の工程でコンポーネントを取り込むところだけ shadcn CLI を使います。CLI を使わない場合は、ファイルを直接コピーする手順が blueprint-components 側の README にあります
 - **x-bookmark-dev-source**: `scripts/` 内の `xbm.py` は skills フォルダの中では実行できません（`data/` を git リポジトリとして持たせる必要があるため）。任意の作業フォルダにコピーしてから使ってください。詳しい手順は `references/setup.md` を参照してください
-- **talk-slides**: `example/render_slides.py` は Playwright と Chrome（`playwright` と Pillow、python-pptx を pip で入れ、Chrome を入れておく）が要ります。Chrome が無い環境では、スクリプト内の `channel="chrome"` を外して `playwright install chromium` で代用してください
+- **talk-slides**: `example-pptx/` は Node.js 18 以上が要ります。確認用の画像を書き出す `render.ps1` は Windows と PowerPoint が要り、無い環境では LibreOffice で PDF にしてください。`example/render_slides.py` は Playwright と Chrome（`playwright` と Pillow、python-pptx を pip で入れ、Chrome を入れておく）が要ります。Chrome が無い環境では、スクリプト内の `channel="chrome"` を外して `playwright install chromium` で代用してください
 - **interview-slides**: Drive 連携のツールでは、既存の Google スライドの中身を編集できません（作成とメタデータの変更のみ）。原本への取り込みは、ブラウザ操作（Claude in Chrome など）で「Google スライドとして保存」→「スライドをインポート」の手順になります。ブラウザ操作の拡張が使えない環境では、その段階は手作業になります
 
 うまく動かないときや改善の提案は、Issues に書いてください。

@@ -127,7 +127,7 @@ bar_html = "".join(
     f'<div class="bt2"><div class="bf" style="width:{v / 28 * 100:.1f}%"></div></div><div class="bv">{v}<small>回</small></div></div>'
     for n, v in bars)
 S(f"""
-{head(lab(1, 1, '作ったもの ── 使う人の反応'), '使う人の反応から、', '<em>次の改善</em>を決める。')}
+{head(lab(1, 1, '作ったもの ── 使う人の反応'), '使う人の反応から決める、', '<em>次の改善</em>')}
 <div class="s7w">
   <div class="pcols">
     <div class="pcard">
@@ -155,7 +155,7 @@ def flow(tg, text, hl=False):
 
 
 S(f"""
-{head(lab(2, 1, '改善の流れ'), '登録は増えたのに、', '<em>続けた人</em>は少なかった。')}
+{head(lab(2, 1, '改善の流れ'), '登録は増えても、', '<em>続けた人</em>の少なさ')}
 <div class="s9w">
   <div class="flows">
     {flow('結果', '公開1か月で<br>登録は増えたが<br>1週間後に使う人は2割', False)}
@@ -178,7 +178,7 @@ def ccard(icon, t, sub="", to="", hl=False):
 
 
 S(f"""
-{head(lab(3, 1, 'これから'), 'これからは、', '<em>続けやすさ</em>を磨く。')}
+{head(lab(3, 1, 'これから'), '次に磨くのは、', '<em>続けやすさ</em>')}
 <div class="s12w">
   <div class="cards9">
     {ccard('clock', '毎日の通知を<br>使う人ごとに<br>選べるようにする', '', '通知へ')}
@@ -192,8 +192,8 @@ S(f"""
 # ---------------- S6 締め
 S("""
 <div class="end">
- <h1>ありがとうございました</h1>
- <div class="sum">小さな記録アプリを、<em>声と数字で改善しながら</em>、<br>毎日使ってもらえる形に育てていきます。</div>
+ <h1>声と数字で育てる、<br><em>毎日使われる記録アプリ</em></h1>
+ <div class="sum">ご清聴、ありがとうございました</div>
 </div>
 """, "endslide")
 
